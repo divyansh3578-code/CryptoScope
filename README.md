@@ -1,6 +1,6 @@
 # 🚀 CryptoScope — Real-Time Crypto Analytics & Learning Platform
 
-**Live demo:** cryptoscope-ml71.onrender.com
+*Live demo:** https://cryptoscope-ml71.onrender.com
 
 CryptoScope is a web app for tracking cryptocurrency prices and markets in real time. It includes a Bitcoin chart, price alerts, a simple portfolio tracker, and a beginner learning path. Market data comes from the public CoinGecko API, so no API key is needed.
 
