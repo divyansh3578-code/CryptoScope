@@ -1,90 +1,119 @@
 # 🚀 CryptoScope — Real-Time Crypto Analytics & Learning Platform
 
-Live crypto prices, a Bitcoin price chart, a market overview, price alerts, a
-simple portfolio tracker, and a beginner learning path. Market data comes from
-the public CoinGecko API, so no API key is needed.
+**Live demo:** https://CryptoScope-data.onrender.com
 
-## Features
+CryptoScope is a web app for tracking cryptocurrency prices and markets in real time. It includes a Bitcoin chart, price alerts, a simple portfolio tracker, and a beginner learning path. Market data comes from the public CoinGecko API, so no API key is needed.
 
-- **Live prices** for the top 24 coins, refreshed every 60 seconds, with 7-day sparklines
-- **Coin details** (click any card): 24h change, market cap, volume, high/low, supply
-- **Price alerts** (above/below a target), saved in your browser
-- **BTC chart** with 1D, 1W, 1M, 3M and 1Y ranges
-- **Market overview**: total market cap, 24h volume, BTC dominance, Fear & Greed index
-- **Portfolio tracker** (`crypto_portfolio_tracker.html`), saved in your browser
-- **Learning path** (`learning-section (1).html`), six modules with progress tracking
-- **Login and signup** backed by MySQL with hashed passwords
+> The free hosting plan sleeps after inactivity. If the page takes a moment to load, wait about a minute and refresh.
 
-## Project structure
+## ✨ Features
+
+- **Live prices:** top 24 coins, refreshed every 60 seconds, with 7-day sparklines
+- **Coin details:** click any coin for 24h change, market cap, volume, high/low, and supply
+- **Price alerts:** get notified when a coin goes above or below a target price
+- **Bitcoin chart:** switch between 1D, 1W, 1M, 3M, and 1Y
+- **Market overview:** total market cap, 24h volume, BTC dominance, and Fear & Greed index
+- **Portfolio tracker:** record holdings and see profit and loss
+- **Learning path:** six beginner modules on blockchain and crypto
+- **Accounts:** sign up and log in with hashed passwords and secure session cookies
+
+## 🛠️ Tech Stack
+
+- **Frontend:** HTML, CSS, JavaScript, Chart.js, Vanta.js
+- **Backend:** Node.js, Express
+- **Database:** MongoDB (Mongoose)
+- **Auth:** bcrypt password hashing, JWT in httpOnly cookies
+- **Hosting:** Render (app), MongoDB Atlas (database)
+- **Data:** CoinGecko API, alternative.me (Fear & Greed)
+
+## 📂 Project Structure
 
 ```
 CryptoScope/
 ├── package.json
 ├── .env.example                  # Copy to .env and fill in
 ├── server/
-│   ├── index.js                  # Express server (serves the site and the API)
-│   ├── models/User.js            # MongoDB user model (Mongoose)
+│   ├── index.js                  # Express server, page access control, static files
+│   ├── models/User.js            # MongoDB user model
 │   └── routes/auth.js            # /api/auth: signup, login, logout
 └── frontend/
-    ├── index.html                # Homepage dashboard
+    ├── Login.html / Login.css    # Login page (opens first)
+    ├── Signup.html / Signup.css  # Signup page
+    ├── index.html                # Dashboard (requires login)
     ├── scope.js                  # Live data, chart, alerts, email signup
     ├── style.css
     ├── crypto_portfolio_tracker.html
-    ├── learning-section (1).html
-    ├── Login.html / Login.css
-    └── Signup.html / Signup.css
+    └── learning-section (1).html
 ```
 
-## Local setup
+## ⚙️ Running Locally
 
-You need [Node.js 18+](https://nodejs.org) and MongoDB. For MongoDB, either install [MongoDB Community](https://www.mongodb.com/try/download/community) locally or create a free cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+You need [Node.js 18+](https://nodejs.org) and a MongoDB database (a free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cluster works well).
 
-1. Install dependencies:
+1. Clone the repo and install dependencies:
    ```bash
+   git clone https://github.com/divyansh3578-code/CryptoScope.git
+   cd CryptoScope
    npm install
    ```
-2. Create your settings file:
+2. Create your environment file:
    ```bash
    cp .env.example .env
    ```
-   Edit `.env`. Set `JWT_SECRET` to a long random string, and set `MONGODB_URI` if you use Atlas.
+   Then edit `.env`:
+   - `MONGODB_URI`: your MongoDB connection string
+   - `JWT_SECRET`: a long random string. Generate one with:
+     ```bash
+     node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+     ```
 3. Start the server:
    ```bash
    npm start
    ```
-4. Open `http://localhost:3000`.
+4. Open http://localhost:3000. You'll see the login page first.
 
-## Deploying (Render + MongoDB Atlas)
+## ☁️ Deployment
 
-Vercel and Netlify host static sites only, so they can't run the Express server. Render runs it as a Node web service.
+The app runs as a Node web service on [Render](https://render.com), with the database on MongoDB Atlas.
 
-1. **Create a database.** In MongoDB Atlas, create a free cluster. Under **Database Access**, add a user with a password. Under **Network Access**, allow `0.0.0.0/0` (or Render's IPs). Copy the connection string, which looks like `mongodb+srv://USER:PASSWORD@cluster.xxxx.mongodb.net/cryptoscope`.
-2. **Push the project to GitHub.** Make sure `.env` is not committed. The `.gitignore` already excludes it.
-3. **Create the service.** On [render.com](https://render.com), choose **New → Web Service** and connect your repo. Use these settings:
-   - Build command: `npm install`
-   - Start command: `npm start`
-4. **Add environment variables** in Render:
-   - `MONGODB_URI` = your Atlas connection string
-   - `JWT_SECRET` = a long random string
+1. In MongoDB Atlas, create a cluster, add a database user, and allow network access (`0.0.0.0/0` for Render).
+2. On Render, create a **Web Service** from this repo with:
+   - **Build command:** `npm install`
+   - **Start command:** `npm start`
+3. Add these environment variables in Render:
+   - `MONGODB_URI`
+   - `JWT_SECRET`
    - `NODE_ENV` = `production`
-5. Deploy. Render gives you an `https://` URL. Open it, sign up, and log in.
 
-## API
+## 🔌 API
 
-| Method | Route | Body | Result |
-| --- | --- | --- | --- |
-| POST | `/api/auth/signup` | `first_name, last_name, username, email, password, confirm_password` | 201 on success, 400/409 with an `error` message |
-| POST | `/api/auth/login` | `email, password` | Sets an httpOnly session cookie (7 days) |
-| POST | `/api/auth/logout` | none | Clears the cookie |
+| Method | Route | Description |
+| --- | --- | --- |
+| POST | `/api/auth/signup` | Create an account |
+| POST | `/api/auth/login` | Log in and set a session cookie |
+| POST | `/api/auth/logout` | Clear the session cookie |
 
-Passwords are hashed with bcrypt. Login is limited to 20 attempts per 15 minutes per IP.
+## 🔒 Security
 
-## Notes and limits
+- Passwords are hashed with bcrypt and never stored in plain text.
+- Session tokens are signed JWTs stored in httpOnly cookies, so page scripts can't read them.
+- Login is limited to 20 attempts per 15 minutes per IP address.
+- Dashboard pages redirect to login unless a valid session exists.
 
-- CoinGecko's free public API is rate-limited. If prices stop updating, wait a minute and refresh.
-- Price alerts, the portfolio, and email signups are stored in the browser's `localStorage`. They don't sync between devices, and email signups are not sent to a mailing list yet.
-- The login system protects the login and signup pages only. The dashboard pages are public.
+## 🚧 Future Enhancements
 
-## License
+- Sync portfolio and alerts to the user's account
+- Connect email signups to a mailing list
+- Forgot-password flow
+- More learning modules
 
-MIT
+## 👨‍💻 Author
+
+**Divyansh Gupta**
+Java Backend Engineer and GenAI developer, CS student at IIIT Nagpur.
+- Portfolio: https://divyansh-exe.vercel.app
+- LinkedIn: https://linkedin.com/in/divyansh-gupta-269334373
+
+## 📜 License
+
+This project is licensed under the MIT License.
