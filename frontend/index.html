@@ -28,6 +28,7 @@
     <li><a href="crypto_portfolio_tracker.html">Portfolio</a></li>
   </ul>
   <a href="learning-section (1).html"><button class="nav-cta">Get Started →</button></a>
+    <button class="nav-cta" onclick="logout()">Log Out</button>
 </nav>
 <main>
 <!-- HERO -->
@@ -205,6 +206,15 @@
     <a href="#">API</a>
   </div>
 </footer>
+<script>
+  async function logout() {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      location.href = 'Login.html';
+    }
+  }
+</script>
 <script src="./scope.js"></script>
 <!-- Three.js and Vanta.js (pinned versions) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
