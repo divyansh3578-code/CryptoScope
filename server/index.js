@@ -3,6 +3,7 @@ const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
+const jwt = require('jsonwebtoken');
 const authRoutes = require('./routes/auth');
 
 const app = express();
@@ -15,7 +16,41 @@ app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
-// Static frontend (HTML, CSS, JS)
+// Pages that require a logged-in session
+const PROTECTED_PAGES = [
+  '/index.html',
+  '/crypto_portfolio_tracker.html',
+  '/learning-section (1).html',
+];
+
+function hasValidSession(req) {
+  const token = req.cookies && req.cookies.cs_token;
+  if (!token) return false;
+  try {
+    jwt.verify(token, process.env.JWT_SECRET);
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+// Page access control
+app.use((req, res, next) => {
+  const pagePath = decodeURIComponent(req.path);
+
+  // Opening the site root goes to login, or to the dashboard if already logged in
+  if (pagePath === '/') {
+    return res.redirect(hasValidSession(req) ? '/index.html' : '/Login.html');
+  }
+
+  if (PROTECTED_PAGES.includes(pagePath) && !hasValidSession(req)) {
+    return res.redirect('/Login.html');
+  }
+
+  next();
+});
+
+// Static frontend (HTML, CSS, JS, images)
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // Error handler
