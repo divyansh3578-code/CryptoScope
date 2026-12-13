@@ -110,7 +110,7 @@ The app runs as a Node web service on [Render](https://render.com), with the dat
 ## 👨‍💻 Author
 
 **Divyansh Gupta**
-Java Backend Engineer and GenAI developer, CS student at IIIT Nagpur.
+Java Backend Engineer , CS student at IIIT Nagpur.
 - Portfolio: https://divyansh-exe.vercel.app
 - LinkedIn: https://linkedin.com/in/divyansh-gupta-269334373
 
